@@ -53,9 +53,9 @@ class RapidDataProviderBase:
         method = endpoint.get('method', 'GET').upper()
         
         if method == 'GET':
-            response = requests.get(url, params=payload, headers=headers)
+            response = requests.get(url, params=payload, headers=headers, timeout=60)
         elif method == 'POST':
-            response = requests.post(url, json=payload, headers=headers)
+            response = requests.post(url, json=payload, headers=headers, timeout=60)
         else:
             raise ValueError(f"Unsupported HTTP method: {method}")
         return response.json()
