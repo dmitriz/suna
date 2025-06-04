@@ -10,12 +10,12 @@ import base64
 from dataclasses import dataclass, field
 from datetime import datetime
 import os
-import random
 from functools import cached_property
 import traceback
 import pytesseract
 from PIL import Image
 import io
+import secrets
 
 #######################################################
 # Action model definitions
@@ -625,7 +625,7 @@ class BrowserAutomation:
         try:
             page = await self.get_current_page()
             timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-            random_id = random.randint(1000, 9999)
+            random_id = secrets.SystemRandom().randint(1000, 9999)
             filename = f"screenshot_{timestamp}_{random_id}.jpg"
             filepath = os.path.join(self.screenshot_dir, filename)
             
@@ -1390,7 +1390,7 @@ class BrowserAutomation:
         try:
             page = await self.get_current_page()
             timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-            random_id = random.randint(1000, 9999)
+            random_id = secrets.SystemRandom().randint(1000, 9999)
             filename = f"page_{timestamp}_{random_id}.pdf"
             filepath = os.path.join(self.screenshot_dir, filename)
             
