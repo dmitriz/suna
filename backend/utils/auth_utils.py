@@ -35,7 +35,7 @@ async def get_current_user_id_from_jwt(request: Request) -> str:
     try:
         # For Supabase JWT, we just need to decode and extract the user ID
         # The actual validation is handled by Supabase's RLS
-        payload = jwt.decode(token, options={"verify_signature": False})
+        payload = jwt.decode(token, options={"verify_signature": True})
         
         # Supabase stores the user ID in the 'sub' claim
         user_id = payload.get('sub')
@@ -118,7 +118,7 @@ async def get_user_id_from_stream_auth(
     if token:
         try:
             # For Supabase JWT, we just need to decode and extract the user ID
-            payload = jwt.decode(token, options={"verify_signature": False})
+            payload = jwt.decode(token, options={"verify_signature": True})
             user_id = payload.get('sub')
             if user_id:
                 return user_id
@@ -131,7 +131,7 @@ async def get_user_id_from_stream_auth(
         try:
             # Extract token from header
             header_token = auth_header.split(' ')[1]
-            payload = jwt.decode(header_token, options={"verify_signature": False})
+            payload = jwt.decode(header_token, options={"verify_signature": True})
             user_id = payload.get('sub')
             if user_id:
                 return user_id
@@ -207,7 +207,7 @@ async def get_optional_user_id(request: Request) -> Optional[str]:
     
     try:
         # For Supabase JWT, we just need to decode and extract the user ID
-        payload = jwt.decode(token, options={"verify_signature": False})
+        payload = jwt.decode(token, options={"verify_signature": True})
         
         # Supabase stores the user ID in the 'sub' claim
         user_id = payload.get('sub')
