@@ -1,6 +1,7 @@
 import os
 import requests
 from typing import Dict, Any, Optional, TypedDict, Literal
+from security import safe_requests
 
 
 class EndpointSchema(TypedDict):
@@ -53,7 +54,7 @@ class RapidDataProviderBase:
         method = endpoint.get('method', 'GET').upper()
         
         if method == 'GET':
-            response = requests.get(url, params=payload, headers=headers)
+            response = safe_requests.get(url, params=payload, headers=headers)
         elif method == 'POST':
             response = requests.post(url, json=payload, headers=headers)
         else:
